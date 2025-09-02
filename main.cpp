@@ -1,10 +1,7 @@
 /*
 COMSC-210 | Lab 3A | Rylan Der
 IDE Used: Visual Studio Code
-**Program description**
-
 */
-
 
 #include <iostream>
 #include <fstream>
@@ -45,8 +42,14 @@ void outputRestaurant(Restaurant restaurant);
 void coutLine(char fillChar, int length);
 
 int main() {
-    Restaurant restaurant = inputRestaurant("restaurant_data.txt");
-    outputRestaurant(restaurant);
+    const int NUM_RESTAURANTS = 4;
+    vector<Restaurant> restaurants(NUM_RESTAURANTS);
+    for (Restaurant& restaurant : restaurants) {
+        restaurant = inputRestaurant();
+    }
+    for (Restaurant restaurant : restaurants) {
+        outputRestaurant(restaurant);
+    }
 }
 
 void coutLine(char fillChar = '=', int length = 100) {
@@ -88,16 +91,20 @@ void outputRestaurant(Restaurant restaurant) {
 }
 
 Restaurant inputRestaurant(string fileName) {
+    Restaurant restaurant;
+    string input; //dummy var for non-string inputs
+    int rating; //store ratings to range check before adding to ratings vector
+    stringstream ss; //validate integer input
+    ifstream infile;
+    istream* s; //will point to either ifstream or cin if a file is specified as argument
+
     //assign istream pointer to input from file if specified
     //NOTE: file data is processed the same as console input
-    ifstream infile;
-    istream* s;
     if (fileName != "") {
-        try {
-            infile.open(fileName);
-        } catch (ios_base::failure) {
+        infile.open(fileName);
+        if(!infile) {
             cout << "Error when inputting restaurant via file: invalid file name: \'" << fileName << "\'" << endl;
-            throw ios_base::failure("Invalid file name");
+            throw ios_base::failure("File not found");
         }
         s = &infile;
     } else {
@@ -105,10 +112,6 @@ Restaurant inputRestaurant(string fileName) {
     }
 
     //input data into restaurant struct
-    Restaurant restaurant;
-    string input;
-    int rating;
-    stringstream ss;
     cout << "Enter restaurant name: " << endl;
     getline(*s, restaurant.name);
     cout << "Enter restaurant address: " << endl;
