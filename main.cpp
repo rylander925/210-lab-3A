@@ -1,7 +1,5 @@
-/*
-COMSC-210 | Lab 3A | Rylan Der
-IDE Used: Visual Studio Code
-*/
+//COMSC-210 | Lab 3A | Rylan Der
+//IDE Used: Visual Studio Code
 
 #include <iostream>
 #include <fstream>
@@ -42,6 +40,7 @@ void outputRestaurant(Restaurant restaurant);
 void coutLine(char fillChar, int length);
 
 int main() {
+    //Populates four restaurant structs, then outputs them
     const int NUM_RESTAURANTS = 4;
     vector<Restaurant> restaurants(NUM_RESTAURANTS);
     for (Restaurant& restaurant : restaurants) {
@@ -53,7 +52,9 @@ int main() {
 }
 
 void coutLine(char fillChar = '=', int length = 100) {
+    //save current fill char
     char oldFillChar = cout.fill();
+    //output a line using fillchar then reverts to old fill char
     cout << setfill(fillChar) << setw(length) << "" << endl << setfill(oldFillChar);
 }
 
